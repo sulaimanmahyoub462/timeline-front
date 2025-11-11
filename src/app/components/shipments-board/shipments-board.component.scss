@@ -1,0 +1,55 @@
+:host {
+  display: block;
+}
+
+
+.board {
+  color: #e5e7eb;
+}
+
+.head {
+  margin-bottom: 12px;
+}
+
+.head h2 {
+  margin: 0;
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.head .muted {
+  margin: 4px 0 0;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+
+.grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(750px, 1fr));
+}
+
+
+.skeletons {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(720px, 1fr));
+}
+
+.skeleton-card {
+  height: 180px;
+  background: linear-gradient(90deg, #0f172a 25%, #111827 37%, #0f172a 63%);
+  background-size: 400% 100%;
+  border-radius: 14px;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 100% 0
+  }
+  100% {
+    background-position: -100% 0
+  }
+}

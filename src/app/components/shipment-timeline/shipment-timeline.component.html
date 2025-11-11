@@ -1,0 +1,12 @@
+
+<div class="card">
+  <div *ngIf="data" class="timeline" role="list" aria-label="Shipment timeline">
+    <div *ngFor="let it of data.items; let i = index" class="timeline-item" role="listitem">
+      <div *ngIf="i>0" class="timeline-line" [ngStyle]="lineStyle(i)"></div>
+      <div class="circle" [ngStyle]="circleStyle(i)" aria-hidden="true"></div>
+      <div class="date">{{ formatDate(it.statusDate) }}</div>
+      <div class="status">{{ it.status }}</div>
+    </div>
+  </div>
+</div>
+

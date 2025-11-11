@@ -1,0 +1,18 @@
+<section class="board">
+  <header class="head">
+    <h2>Shipments</h2>
+    <p class="muted">Auto-refresh ~10s as scheduler advances statuses.</p>
+  </header>
+
+
+  <div class="grid" *ngIf="shipments$ | async as rows; else loading">
+    <app-shipment-card *ngFor="let s of rows; trackBy: trackById" [data]="s"></app-shipment-card>
+  </div>
+
+
+  <ng-template #loading>
+    <div class="skeletons">
+      <div class="skeleton-card" *ngFor="let i of [0,1,2,3]"></div>
+    </div>
+  </ng-template>
+</section>

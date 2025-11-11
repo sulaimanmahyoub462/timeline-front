@@ -1,0 +1,22 @@
+<article class="card" *ngIf="data as d">
+  <header class="card__head">
+    <div class="left">
+      <h3 class="name">
+        {{ shipName(d) }}
+        <span class="sub" *ngIf="shipId(d)">&nbsp;•&nbsp;#{{ shipId(d) }}</span>
+      </h3>
+      <div class="meta">
+        <span class="chip awb" *ngIf="awb(d)">AWB: {{ awb(d) }}</span>
+        <span class="chip" [class]="typeClass(shipType(d))">{{ shipType(d) }}</span>
+      </div>
+    </div>
+    <div class="right">
+      <span class="chip" [class]="catClass(d.category)">{{ d.category || 'INITIAL' }}</span>
+    </div>
+  </header>
+
+
+  <div class="card__body">
+    <app-shipment-timeline [data]="d"></app-shipment-timeline>
+  </div>
+</article>
